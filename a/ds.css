@@ -379,6 +379,7 @@
    Una idea: el trabajo corre por un cauce. Superficies por tono, sin bordes; un solo acento, el verbo, al alcance del pulgar;
    el hilo une los pasos del encargo (CRM) y los de contratar (web); todo cambio de estado se transforma, nunca salta. */
 @layer cauce {
+  [data-arrastra] { cursor: grabbing; scroll-snap-type: none !important; user-select: none; }   /* la cinta mientras se arrastra con el ratón (marco/cintas.js) */
   /* D4 · superficies por tono: el componente se separa del fondo por su tono, no por una línea. */
   :is(k-cola, k-celdas, k-crono, k-agenda, k-hilo, k-importes, k-fuente, k-ia, k-lista, k-resumen, k-plano, k-vacio) {
     background: var(--capa); border-radius: var(--radio-1); padding: var(--aire-3);
@@ -606,7 +607,8 @@
   /* lienzo: el dibujo, su franja de herramientas (abajo en móvil, a la izquierda en ancho) y la lista */
   k-plano .lienzo { display: grid; grid-template-areas: "escena" "barra" "lado"; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(18rem, 52svh) auto auto; gap: var(--aire-3); transition: grid-template-columns .45s var(--ease), grid-template-rows .45s var(--ease); }
   k-plano .escena { grid-area: escena; position: relative; container-type: size; display: grid; place-items: center; overflow: clip; background: var(--papel); border: var(--trazo-1) solid var(--linea); border-radius: var(--radio-1); perspective: 260cqi; perspective-origin: 50% 30%; }
-  k-plano .mundo { position: relative; font-size: calc(min(100cqi, 150cqh) / (var(--tam) * 1.25) * var(--zoom, 1)); margin-block-start: var(--subir); transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateZ(var(--rz));
+  k-plano .escena { touch-action: none; cursor: grab; user-select: none; } k-plano .escena:active { cursor: grabbing; } k-plano[data-arrastra] .mundo { transition: none; }   /* se arrastra con el dedo o el ratón (marco/visor.js) */
+  k-plano .mundo { position: relative; font-size: calc(min(100cqi, 150cqh) / (var(--tam) * 1.25) * var(--zoom, 1)); margin-block-start: calc(var(--subir) + var(--dy, 0rem) * 2); margin-inline-start: calc(var(--dx, 0rem) * 2); transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateZ(var(--rz));
     transition: transform .7s var(--ease), margin-block-start .7s var(--ease), font-size .5s var(--ease); }
   k-plano .suelo { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, var(--linea) 0 .01em, transparent .01em 1em), repeating-linear-gradient(90deg, var(--linea) 0 .01em, transparent .01em 1em), var(--hundido); outline: .03em dashed var(--tinta-2); }
   k-plano .estancia { position: absolute; display: grid; place-items: center; background-color: var(--suelo-c); background-image: linear-gradient(var(--tinte), var(--tinte)), var(--suelo-tex); }
