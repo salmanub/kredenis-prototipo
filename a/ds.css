@@ -579,6 +579,21 @@
   k-firma details[open] > summary::before { content: "−" / ""; }
   k-firma details > p { color: var(--tinta-2); margin-block: var(--aire-2); }
   @container app (inline-size >= 60rem) { k-firma .firmar { inline-size: auto; padding-inline: var(--aire-6); } }
+  /* Puertas del CRM, entrar y salir (Albert, 4 dic 2026, 16:00): una columna centrada en el alto, la marca arriba, un solo principal al alcance del pulgar. */
+  k-puerta:has(> k-acceso) { grid-template-rows: minmax(0, 1fr); }
+  k-acceso { grid-row: 1 / -1; display: flex; flex-direction: column; justify-content: center; gap: var(--aire-4); inline-size: min(100%, 28rem); margin-inline: auto; padding: var(--aire-6) var(--aire-4); overflow: auto; animation: k-despliega var(--t-medio) var(--curva) both; }
+  k-acceso .marca svg { inline-size: 9rem; block-size: auto; }
+  k-acceso h1 { margin: var(--aire-3) 0 0; font: 700 clamp(2rem, 8cqi, 2.75rem)/1.05 var(--font-texto); letter-spacing: -0.03em; text-wrap: balance; }
+  k-acceso > p { margin: 0; font-size: 1.125rem; line-height: 1.5; color: var(--tinta-2); text-wrap: pretty; }
+  k-acceso .botones { display: grid; gap: var(--aire-2); margin-block-start: var(--aire-2); }
+  k-acceso .botones .boton { display: flex; align-items: center; justify-content: space-between; min-block-size: 3.5rem; padding-inline: var(--aire-5); border-radius: var(--radio-2); font-weight: 600; text-decoration: none; }
+  k-acceso .papeles { display: flex; flex-wrap: wrap; gap: var(--aire-2); padding-block-start: var(--aire-4); border-block-start: 0.0625rem solid var(--linea); }
+  k-acceso .papeles small { flex: 1 1 100%; color: var(--tinta-2); }
+  k-acceso .papeles a { display: inline-flex; align-items: center; min-block-size: 3rem; padding-inline: var(--aire-4); border-radius: var(--radio-0); background: var(--hundido); color: var(--tinta); font-weight: 600; text-decoration: none; transition: background-color var(--t-breve) var(--curva); }
+  k-acceso .papeles a:hover { background: var(--linea); }
+  k-acceso .pie { color: var(--tinta-2); font: 0.8125rem/1.4 var(--font-cifra); }
+  k-acceso [role="status"] { display: flex; gap: var(--aire-2); align-items: baseline; padding: var(--aire-4); border-radius: var(--radio-1); background: var(--hundido); color: var(--tinta); font-size: 1.0625rem; }
+  k-acceso [role="status"] span { font-weight: 700; }
 }
 
 /* DS «Kredenis Cauce» · plano del inmueble (CP-24; Albert, 4 dic 2026, 14:22: «la interfaz y el CSS, los del Plano del v4»; «el Visor3D de reformar.barcelona»).
